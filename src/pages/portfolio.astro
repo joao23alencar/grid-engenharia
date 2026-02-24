@@ -1,0 +1,99 @@
+---
+import BaseLayout from "../layouts/baselayout.astro";
+---
+
+
+<BaseLayout title="Portfólio | Grid Engenharia">
+
+  <main class="portfolio">
+
+    <section class="container">
+      <div class="container">
+      <h1>Portfólio</h1>
+
+      <p class="portfolio-intro">
+        Confira alguns dos projetos executados pela Grid Engenharia,
+        com foco em qualidade, segurança e excelência técnica.
+      </p>
+
+      <!-- GRID DE IMAGENS -->
+      <div class="portfolio-grid">
+
+        <article class="before-after">
+          <h3>Reforma de Apartamento</h3>
+
+          <div class="ba-wrapper" data-ba>
+            <img src="/images/portfolio/antes.jpg" alt="Antes da reforma" class="ba-image before">
+            <img src="/images/portfolio/depois.jpg" alt="Depois da reforma" class="ba-image after">
+
+            <div class="ba-handle"></div>
+          </div>
+
+          <p class="ba-description">
+            Reforma completa com adequação elétrica, hidráulica e acabamento técnico.
+          </p>
+        </article>
+
+        <article class="before-after">
+          <h3>Reforma de Apartamento</h3>
+
+          <div class="ba-wrapper" data-ba>
+            <img src="/images/portfolio/antes2.jpg" alt="Antes da reforma" class="ba-image before">
+            <img src="/images/portfolio/depois2.jpg" alt="Depois da reforma" class="ba-image after">
+
+            <div class="ba-handle"></div>
+          </div>
+
+          <p class="ba-description">
+            Reforma completa com adequação elétrica, hidráulica e acabamento técnico.
+          </p>
+        </article>
+
+
+        <article class="portfolio-item">
+    <div class="portfolio-image">
+      <img src="/images/portfolio/teste1.jpg" alt="Reforma de apartamento">
+      <div class="portfolio-overlay">
+        <h3>Reforma de Apartamento</h3>
+        <p>Execução completa com acompanhamento técnico.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="portfolio-item">
+    <div class="portfolio-image">
+      <img src="/images/portfolio/teste2.jpg" alt="Manutenção predial">
+      <div class="portfolio-overlay">
+        <h3>Manutenção Predial</h3>
+        <p>Correções técnicas e adequações estruturais.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="portfolio-item">
+    <div class="portfolio-image">
+      <img src="/images/portfolio/teste3.jpg" alt="Reparo técnico">
+      <div class="portfolio-overlay">
+        <h3>Reparo Técnico</h3>
+        <p>Diagnóstico e solução especializada.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="portfolio-item">
+    <div class="portfolio-image">
+      <img src="/images/portfolio/teste4.jpg" alt="Reparo técnico">
+      <div class="portfolio-overlay">
+        <h3>Pintura Especializada</h3>
+        <p>Diagnóstico e solução.</p>
+      </div>
+    </div>
+  </article>
+
+      </div>
+      </div>
+    </section>
+
+  </main>
+
+</BaseLayout>

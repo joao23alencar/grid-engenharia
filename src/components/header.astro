@@ -1,0 +1,70 @@
+<header class="header">
+  <div class="container header-inner">
+
+    <!-- LOGO -->
+    <a href="/" class="logo">
+      <img src="/images/logogrid-1.png" alt="Grid Engenharia">
+    </a>
+
+    <!-- NAV -->
+    <nav class="nav">
+
+      <ul class="nav-list">
+
+        <li class="nav-item dropdown">
+          <button class="nav-trigger">A Grid</button>
+
+          <div class="dropdown-panel">
+            <a href="/sobre">Sobre</a>
+            <a href="/portfolio">Portfólio</a>
+            <a href="/feedbacks">Feedbacks</a>
+          </div>
+        </li>
+
+        <li class="nav-item dropdown">
+          <button class="nav-trigger">Serviços</button>
+
+          <div class="dropdown-panel">
+            <a href="/servicos">Reformas</a>
+            <a href="/servicos#manutencoes">Manutenções e Reparos</a>
+            <a href="/servicos#pintura">Pintura</a>
+            <a href="/servicos#eletrica">Elétrica</a>
+            <a href="/servicos#automacao">Automações</a>
+            <a href="/servicos#laudos">Laudos Técnicos</a>
+          </div>
+        </li>
+
+        <li class="nav-item btn-wrapper">
+          <a href="/contato" class="btn-contato">Contato</a>
+        </li>
+
+      </ul>
+
+    </nav>
+  </div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.dropdown').forEach(dropdown => {
+      const panel = dropdown.querySelector('.dropdown-panel') as HTMLElement | null;
+      if (!panel) return;
+
+      dropdown.addEventListener('mouseenter', () => {
+        panel.style.opacity = '1';
+        panel.style.visibility = 'visible';
+        panel.style.transform = 'translateY(0)';
+      });
+
+      dropdown.addEventListener('mouseleave', () => {
+        panel.style.opacity = '0';
+        panel.style.visibility = 'hidden';
+        panel.style.transform = 'translateY(12px)';
+      });
+    });
+  });
+</script>
+
+
+
+</header>
+

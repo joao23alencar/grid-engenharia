@@ -1,0 +1,55 @@
+---
+import BaseLayout from "../layouts/baselayout.astro";
+---
+
+<BaseLayout title="Contato | Grid Engenharia">
+
+  
+
+  <section class="contato">
+    <div class="container">
+      <h1>Entre em contato</h1>
+      <p>
+        Preencha o formulário ou fale conosco pelos canais abaixo.
+      </p>
+
+      <form class="contato-form">
+        <input type="text" placeholder="Seu nome" required />
+        <input type="email" placeholder="Seu e-mail" required />
+        <input type="tel" placeholder="Telefone / WhatsApp" />
+        <textarea placeholder="Mensagem" rows="5"></textarea>
+
+        <button type="submit" class="btn primary">
+          Enviar mensagem
+        </button>
+        <button type="button" class="btn-whatsapp" id="whatsappBtn">
+  Enviar pelo WhatsApp
+</button>
+
+      </form>
+    </div>
+  </section>
+
+  <script>
+  document.getElementById('whatsappBtn')?.addEventListener('click', () => {
+    const nome = document.querySelector('input[placeholder="Seu nome"]')?.value || '';
+    const email = document.querySelector('input[placeholder="Seu e-mail"]')?.value || '';
+    const msg = document.querySelector('textarea')?.value || '';
+
+    const texto = `
+Olá! Gostaria de um orçamento.
+
+Nome: ${nome}
+Email: ${email}
+Mensagem: ${msg}
+    `;
+
+    const url = `https://wa.me/5511947144842?text=${encodeURIComponent(texto)}`;
+    window.open(url, '_blank');
+  });
+</script>
+
+
+  
+
+</BaseLayout>

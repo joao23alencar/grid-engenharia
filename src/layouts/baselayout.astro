@@ -1,0 +1,80 @@
+---
+import Footer from "../components/footer.astro";
+import Header from "../components/header.astro";
+
+const { title = "GRID Engenharia" } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <meta name="description" content="GRID Engenharia – Especialistas em reformas, reparos técnicos e manutenção predial." />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+
+<body class="page">
+
+  <!-- HEADER SEMPRE AQUI -->
+  <Header />
+
+  <!-- CONTEÚDO DA PÁGINA -->
+  <main class="main-content">
+    <slot />
+  </main>
+
+  <!-- FOOTER SEMPRE AQUI -->
+  <Footer/>
+
+  <!-- BOTÃO WHATSAPP -->
+  <a
+    href="https://wa.me/5511947144842?text=Olá!%20Gostaria%20de%20um%20orçamento."
+    class="whatsapp-float"
+    target="_blank"
+    aria-label="WhatsApp"
+  >
+    <svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 32 32"
+  aria-hidden="true"
+>
+  <path
+    fill="currentColor"
+    d="M16.02 2.003c-7.732 0-14.02 6.287-14.02 14.02 0 2.47.645 4.885 1.872 7.018L2 30l7.145-1.847a13.94 13.94 0 006.874 1.78h.001c7.733 0 14.02-6.288 14.02-14.02 0-3.747-1.46-7.27-4.11-9.9-2.65-2.63-6.17-4.01-9.91-4.01zm0 25.41a11.47 11.47 0 01-5.857-1.61l-.42-.248-4.24 1.097 1.132-4.128-.273-.424a11.45 11.45 0 0110.66-17.6 11.45 11.45 0 010 22.91zm6.35-8.52c-.347-.174-2.053-1.014-2.37-1.128-.316-.115-.546-.174-.776.174-.23.347-.892 1.128-1.094 1.36-.2.23-.402.26-.748.086-.347-.174-1.464-.54-2.79-1.72-1.03-.918-1.72-2.05-1.922-2.397-.2-.347-.022-.535.15-.708.155-.155.347-.403.52-.604.173-.2.23-.347.346-.577.115-.23.058-.434-.028-.604-.086-.174-.776-1.88-1.064-2.576-.28-.674-.565-.583-.776-.594l-.66-.012c-.23 0-.604.086-.92.434-.316.347-1.206 1.176-1.206 2.866 0 1.69 1.236 3.323 1.41 3.553.174.23 2.43 3.708 5.887 5.198.823.354 1.466.566 1.966.724.826.26 1.58.224 2.175.136.665-.1 2.053-.838 2.346-1.646.288-.808.288-1.502.202-1.646-.086-.144-.316-.23-.662-.404z"
+  />
+</svg>
+
+
+</body>
+</html>
+
+
+  <!-- SCRIPT ANTES / DEPOIS -->
+  <script>
+    document.querySelectorAll('[data-ba]').forEach(wrapper => {
+      const afterImg = wrapper.querySelector('.ba-image.after');
+      const handle = wrapper.querySelector('.ba-handle');
+
+      if (!(afterImg instanceof HTMLElement)) return;
+      if (!(handle instanceof HTMLElement)) return;
+
+      const move = (x) => {
+        const rect = wrapper.getBoundingClientRect();
+        let percent = ((x - rect.left) / rect.width) * 100;
+        percent = Math.max(0, Math.min(100, percent));
+
+        afterImg.style.clipPath = `inset(0 0 0 ${percent}%)`;
+        handle.style.left = `${percent}%`;
+      };
+
+      wrapper.addEventListener('mousemove', e => move(e.clientX));
+      wrapper.addEventListener('touchmove', e => {
+        if (e.touches?.length) move(e.touches[0].clientX);
+      });
+    });
+  </script>
+
+</body>
+</html>
